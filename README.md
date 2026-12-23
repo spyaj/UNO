@@ -1,6 +1,6 @@
-# UNO Classic Online
+# Game Night
 
-A up to six-player browser UNO game with Supabase Realtime rooms and a local bot demo.
+A mobile-friendly multiplayer game hub for UNO and Ludo, backed by Supabase Realtime.
 
 ## Run locally
 
@@ -9,24 +9,20 @@ npm install
 npm run dev
 ```
 
-For a second device on the same network, open the LAN address Vite prints (for example `http://192.168.x.x:5173`) on both devices. Both need internet access to reach the hosted Supabase project. A room code is shared between players; the app is not limited to your local network.
+Open Vite's printed LAN address on other devices. All devices need internet access to reach the hosted Supabase project.
 
-## Deploy on Vercel
+## Games
 
-1. Push this project to a GitHub repository.
-2. In Vercel, choose **Add New → Project** and import that repository. Vercel detects Vite automatically; keep the default build command `npm run build` and output directory `dist`.
-3. In **Project Settings → Environment Variables**, add:
-   - `VITE_SUPABASE_URL` = `https://tzveyxqtaxywtnhqhbeu.supabase.co`
-   - `VITE_SUPABASE_ANON_KEY` = your Supabase publishable key
-4. Deploy (or redeploy after adding the variables). Share the Vercel URL with your friend.
+- **UNO:** Classic and No Mercy, room codes, bots, live multiplayer.
+- **Ludo:** up to four seats, configurable home entry (1 or 6), extra turn on six, safe squares, capture bonus, and exact finish. Choose each player’s pawn color, then use classic rules or Power Play with collectible shield, double-roll, and choose-your-number drops. Bots receive random unclaimed colors.
+- Rooms can mix friends and bots. For Ludo, choose zero to three bots before creating a room.
 
-The publishable key is intended for browser use; never put a Supabase secret/service-role key in Vercel client environment variables. The hosted `uno_rooms` schema and join function are managed by migrations in `supabase/migrations`.
+## Vercel
 
-## Features
+Import the GitHub repository in Vercel. Use build command `npm run build`, output directory `dist`, and configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Project Settings → Environment Variables. Redeploy after changing environment variables.
 
-- Room codes for up to six players with live room updates
-- Number, skip, reverse, draw two, wild, and wild draw four cards
-- Draw-card choice, playable-card highlighting, color picker, UNO call, and win screen
-- Local bot demo
+The publishable key is intended for browser use. Never add a Supabase secret or service-role key to the client environment.
 
-Room rows currently use open prototype policies. Add authentication and stricter server-side move validation before making this a public competitive game.
+## Supabase schema
+
+Database schema changes are tracked in `supabase/migrations`. The multigame migration adds room game type and Ludo settings fields and limits Ludo rooms to four seats. Apply migrations with the Supabase CLI after reviewing/approving the hosted database change.
