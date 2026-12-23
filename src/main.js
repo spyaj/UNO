@@ -1,3 +1,4 @@
+import { inject as injectAnalytics } from '@vercel/analytics';
 import './style.css';
 import { createClient } from '@supabase/supabase-js';
 import { makeLudoGame, render as renderLudo, syncBalanceOffer } from './ludo.js';
@@ -11,6 +12,7 @@ const BOT_NAMES=['Mochi','Pixel','Comet','Clover','Biscuit','Nova','Pickles','Or
 function botPlayers(count){const names=[...BOT_NAMES].sort(()=>Math.random()-.5);return Array.from({length:Math.max(0,Math.min(5,Number(count)||0))},(_,i)=>({id:`bot-${i+1}`,name:names[i],bot:true}));}
 let state = { room:null, player:null, game:null, channel:null, demo:false, busy:false, selectedMode:'classic', selectedGame:'uno', selectedLudoColor:'red', botCount:0, ludoSettings:{entryRoll:6,extraSix:true,safeSquares:true,captureBonus:false,exactFinish:true,powerups:false} };
 const app = document.querySelector('#app');
+injectAnalytics({ mode: import.meta.env.PROD ? 'production' : 'development' });
 const id = () => globalThis.crypto?.randomUUID?.() || `p-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const code = () => Math.random().toString(36).slice(2,7).toUpperCase();
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
